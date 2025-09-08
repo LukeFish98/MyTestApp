@@ -1,16 +1,19 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
+import { GradientBackground } from '../../components/GradientBackground';
+import { MoodCharts } from '../../components/MoodCharts';
 import { StatisticsScreen } from '../../components/StatisticsScreen';
 import { ThemeToggle } from '../../components/ThemeToggle';
 
 export default function StatsTab() {
   return (
-    <View style={styles.container}>
+    <GradientBackground style={styles.container}>
       <View style={styles.header}>
         <ThemeToggle />
       </View>
       <StatisticsScreen />
-    </View>
+      <MoodCharts />
+    </GradientBackground>
   );
 }
 
