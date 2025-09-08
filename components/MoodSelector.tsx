@@ -182,3 +182,4 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({ selectedMood, onMood
     </Animated.View>
   );
 };
+

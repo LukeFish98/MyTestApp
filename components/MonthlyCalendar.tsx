@@ -256,3 +256,4 @@ export const MonthlyCalendar: React.FC<MonthlyCalendarProps> = ({ onDateSelect }
     </Animated.View>
   );
 };
+

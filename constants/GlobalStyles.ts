@@ -238,3 +238,4 @@ export const createThemedStyles = (colors: typeof Colors.light) => StyleSheet.cr
     borderColor: colors.border,
   },
 });
+

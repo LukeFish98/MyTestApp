@@ -169,3 +169,4 @@ export const NoteInput: React.FC<NoteInputProps> = ({
     </Animated.View>
   );
 };
+

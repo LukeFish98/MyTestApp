@@ -134,3 +134,4 @@ export const StreakCounter: React.FC = () => {
     </Animated.View>
   );
 };
+

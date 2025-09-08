@@ -101,3 +101,4 @@ export const MoodJournalProvider: React.FC<MoodJournalProviderProps> = ({ childr
     </MoodJournalContext.Provider>
   );
 };
+
