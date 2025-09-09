@@ -1,5 +1,5 @@
 import React, { ReactNode, createContext, useContext, useEffect, useState } from 'react';
-import { MoodEntry, deleteMoodEntry, getMoodEntries, getStreakData, saveMoodEntry } from '../utils/Storage';
+import { MoodEntry, deleteMoodEntry, getMoodEntries, getStreakData, saveMoodEntry, updateMoodEntry as updateMoodEntryInStorage } from '../utils/Storage';
 
 interface MoodJournalContextType {
   entries: MoodEntry[];
@@ -11,6 +11,7 @@ interface MoodJournalContextType {
   loading: boolean;
   addMoodEntry: (mood: string, note?: string) => Promise<void>;
   removeMoodEntry: (id: string) => Promise<void>;
+  updateMoodEntry: (entry: MoodEntry) => Promise<void>;
   refreshEntries: () => Promise<void>;
 }
 
@@ -78,6 +79,16 @@ export const MoodJournalProvider: React.FC<MoodJournalProviderProps> = ({ childr
     }
   };
 
+  const updateMoodEntry = async (entry: MoodEntry) => {
+    try {
+      await updateMoodEntryInStorage(entry);
+      await loadData(); // Refresh data after updating
+    } catch (error) {
+      console.error('Error updating mood entry:', error);
+      throw error;
+    }
+  };
+
   const refreshEntries = async () => {
     await loadData();
   };
@@ -92,6 +103,7 @@ export const MoodJournalProvider: React.FC<MoodJournalProviderProps> = ({ childr
     loading,
     addMoodEntry,
     removeMoodEntry,
+    updateMoodEntry,
     refreshEntries,
   };
 

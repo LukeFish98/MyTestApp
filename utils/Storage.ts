@@ -43,6 +43,25 @@ export const saveMoodEntry = async (entry: Omit<MoodEntry, 'id' | 'timestamp'>):
 };
 
 /**
+ * Update an existing mood entry
+ */
+export const updateMoodEntry = async (updatedEntry: MoodEntry): Promise<void> => {
+  try {
+    const existingEntries = await getMoodEntries();
+    const updatedEntries = existingEntries.map(entry =>
+      entry.id === updatedEntry.id ? updatedEntry : entry
+    );
+    await AsyncStorage.setItem(MOOD_ENTRIES_KEY, JSON.stringify(updatedEntries));
+
+    // Recalculate streak data in case a date was changed
+    await calculateStreakData();
+  } catch (error) {
+    console.error('Error updating mood entry:', error);
+    throw error;
+  }
+};
+
+/**
  * Get all mood entries from AsyncStorage
  */
 export const getMoodEntries = async (): Promise<MoodEntry[]> => {

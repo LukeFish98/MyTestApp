@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/useColorScheme';
+import { GradientBackground } from '@/components/GradientBackground';
 import { MoodJournalProvider } from '../contexts/MoodJournalContext';
 import { ThemeProvider } from '../contexts/ThemeContext';
 
@@ -23,11 +24,13 @@ export default function RootLayout() {
     <ThemeProvider>
       <MoodJournalProvider>
         <NavigationThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-          <Stack>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="+not-found" />
-          </Stack>
-          <StatusBar style="auto" />
+          <GradientBackground>
+            <Stack>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen name="+not-found" />
+            </Stack>
+            <StatusBar style="auto" />
+          </GradientBackground>
         </NavigationThemeProvider>
       </MoodJournalProvider>
     </ThemeProvider>
