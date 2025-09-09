@@ -239,7 +239,7 @@ const HistoryItem: React.FC<HistoryItemProps> = ({ entry, onDelete, onEdit }) =>
 
 export const HistoryScreen: React.FC = () => {
   const { colors } = useTheme();
-  const { entries, streakData, removeMoodEntry, refreshEntries, loading } = useMoodJournal();
+  const { entries, streakData, removeMoodEntry, updateMoodEntry, refreshEntries, loading } = useMoodJournal();
   const [refreshing, setRefreshing] = useState(false);
   const [editingEntry, setEditingEntry] = useState<MoodEntry | null>(null);
   const [editNote, setEditNote] = useState('');
@@ -277,10 +277,9 @@ export const HistoryScreen: React.FC = () => {
     if (!editingEntry) return;
     
     try {
-      // Update the entry with new note
       const updatedEntry = { ...editingEntry, note: editNote.trim() || undefined };
-      // Note: In a real app, you'd have an update function in your context
-      // For now, we'll just close the modal
+      await updateMoodEntry(updatedEntry);
+
       setEditingEntry(null);
       setEditNote('');
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
